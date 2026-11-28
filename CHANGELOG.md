@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2
+
+- Requires **Champions Guild Automation 0.48.1** or newer (was 0.47.0). That version keeps saving throws condensed
+  onto the spell's card.
+- A mod that is **newer than the tested version** is now simply OK: no warning, and the mod check no longer opens for
+  it. The tested version is a minimum. Only missing, turned-off and too-old mods are flagged.
+- Recommended settings preset **version 2**, so GMs are offered it once more. Changes from version 1:
+  - midi-qol *Chat card summaries* is now **Always** (was Never), so saves are listed on the card that forced them.
+  - midi-qol *Preferred GM* is no longer in the preset. Version 1 carried the reference world's own GM id, which
+    means nothing in another world (midi-qol ignores an id it doesn't know, so nothing broke).
+
 ## 1.0.1
 
 - Fixed: installing the pack didn't offer to install Midi QOL and DAE automatically. Foundry keeps the first entry it
