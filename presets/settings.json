@@ -1,0 +1,704 @@
+{
+  "name": "Champions Guild recommended settings",
+  "version": 1,
+  "captured": {
+    "world": "A House Divided",
+    "date": "2026-11-27",
+    "foundry": "14.371",
+    "dnd5e": "6.1.2",
+    "modules": {
+      "midi-qol": "14.7.1"
+    }
+  },
+  "settings": [
+    {
+      "key": "core.animateRollTable",
+      "scope": "world",
+      "name": "Animate Roll Tables",
+      "value": true
+    },
+    {
+      "key": "core.combatTrackerConfig",
+      "scope": "world",
+      "name": "Combat Tracker Configuration",
+      "value": {
+        "turnMarker": {
+          "enabled": true,
+          "animation": "spin",
+          "src": "",
+          "disposition": false
+        },
+        "resource": "",
+        "skipDefeated": true
+      }
+    },
+    {
+      "key": "core.dynamicTokenRing",
+      "scope": "world",
+      "name": "Dynamic Token Rings",
+      "value": "coreSteel"
+    },
+    {
+      "key": "core.dynamicTokenRingFitMode",
+      "scope": "world",
+      "name": "Dynamic Token Rings Fit Modes",
+      "value": "subject"
+    },
+    {
+      "key": "core.editorAutosaveSecs",
+      "scope": "world",
+      "name": "Editor Autosave Frequency",
+      "value": 60
+    },
+    {
+      "key": "core.gridDiagonals",
+      "scope": "world",
+      "name": "Grid Diagonals",
+      "value": 0
+    },
+    {
+      "key": "core.permissions",
+      "scope": "world",
+      "value": {
+        "BROADCAST_AUDIO": [
+          2,
+          3,
+          4
+        ],
+        "BROADCAST_VIDEO": [
+          2,
+          3,
+          4
+        ],
+        "TOKEN_CONFIGURE": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ACTOR_CREATE": [
+          1,
+          3,
+          4
+        ],
+        "PLAYLIST_CREATE": [
+          1,
+          3,
+          4
+        ],
+        "CARDS_CREATE": [
+          1,
+          3,
+          4
+        ],
+        "ITEM_CREATE": [
+          1,
+          3,
+          4
+        ],
+        "JOURNAL_CREATE": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "NOTE_CREATE": [
+          2,
+          3,
+          4
+        ],
+        "REGION_CREATE": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "TOKEN_CREATE": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "TOKEN_DELETE": [
+          3,
+          4
+        ],
+        "SHOW_CURSOR": [],
+        "SHOW_RULER": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "MANUAL_ROLLS": [
+          2,
+          3,
+          4
+        ],
+        "SETTINGS_MODIFY": [
+          3,
+          4
+        ],
+        "MACRO_SCRIPT": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "WALL_DOORS": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "PING_CANVAS": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "QUERY_USER": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "FILES_UPLOAD": [
+          3,
+          4
+        ],
+        "DRAWING_CREATE": [
+          2,
+          3,
+          4
+        ],
+        "FILES_BROWSE": [
+          2,
+          3,
+          4
+        ],
+        "MESSAGE_WHISPER": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "key": "core.prototypeTokenOverrides",
+      "scope": "world",
+      "name": "Prototype Token Overrides",
+      "value": {
+        "base": {
+          "displayName": 30,
+          "displayBars": 20,
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "character": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "encounter": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "faction": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "group": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "npc": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        },
+        "vehicle": {
+          "sight": {},
+          "ring": {},
+          "turnMarker": {}
+        }
+      }
+    },
+    {
+      "key": "core.scrollingStatusText",
+      "scope": "world",
+      "name": "Scrolling Status Text",
+      "value": true
+    },
+    {
+      "key": "core.tokenAutoRotate",
+      "scope": "world",
+      "name": "Automatic Token Rotation",
+      "value": false
+    },
+    {
+      "key": "core.tokenDragPreview",
+      "scope": "world",
+      "name": "Token Drag Vision",
+      "value": false
+    },
+    {
+      "key": "dnd5e.allowPlayerDamageTray",
+      "scope": "world",
+      "name": "Allow Player Damage Application",
+      "value": false
+    },
+    {
+      "key": "dnd5e.allowPlayerEffectsTray",
+      "scope": "world",
+      "name": "Allow Player Effect Application",
+      "value": false
+    },
+    {
+      "key": "dnd5e.allowPolymorphing",
+      "scope": "world",
+      "name": "Allow Transformation",
+      "value": true
+    },
+    {
+      "key": "dnd5e.allowRests",
+      "scope": "world",
+      "name": "Allow Individual Rests",
+      "value": true
+    },
+    {
+      "key": "dnd5e.allowSummoning",
+      "scope": "world",
+      "name": "Allow Summoning",
+      "value": true
+    },
+    {
+      "key": "dnd5e.attackRollVisibility",
+      "scope": "world",
+      "name": "Attack Result Visibility",
+      "value": "none"
+    },
+    {
+      "key": "dnd5e.autoApplyDowned",
+      "scope": "world",
+      "name": "Auto-Apply Downed",
+      "value": "none"
+    },
+    {
+      "key": "dnd5e.autoRecharge",
+      "scope": "world",
+      "name": "Recharge Abilities",
+      "value": "no"
+    },
+    {
+      "key": "dnd5e.autoRollNPCHP",
+      "scope": "world",
+      "name": "Hit Points",
+      "value": "no"
+    },
+    {
+      "key": "dnd5e.bastionConfiguration",
+      "scope": "world",
+      "name": "Bastion Configuration",
+      "value": {
+        "button": false,
+        "enabled": false,
+        "duration": 7,
+        "reminder": true
+      }
+    },
+    {
+      "key": "dnd5e.bloodied",
+      "scope": "world",
+      "name": "Bloodied Status",
+      "value": "all"
+    },
+    {
+      "key": "dnd5e.calendarConfig",
+      "scope": "world",
+      "name": "Calendar Configuration",
+      "value": {
+        "enabled": false
+      }
+    },
+    {
+      "key": "dnd5e.challengeVisibility",
+      "scope": "world",
+      "name": "Challenge Visibility",
+      "value": "player"
+    },
+    {
+      "key": "dnd5e.concealItemDescriptions",
+      "scope": "world",
+      "name": "Conceal NPC Descriptions",
+      "value": true
+    },
+    {
+      "key": "dnd5e.criticalDamageMaxDice",
+      "scope": "world",
+      "name": "Maximize Dice",
+      "value": false
+    },
+    {
+      "key": "dnd5e.criticalDamageModifiers",
+      "scope": "world",
+      "name": "Multiply Modifiers",
+      "value": false
+    },
+    {
+      "key": "dnd5e.disableAdvancements",
+      "scope": "world",
+      "name": "Disable level-up automation",
+      "value": true
+    },
+    {
+      "key": "dnd5e.disableConcentration",
+      "scope": "world",
+      "name": "Disable concentration tracking",
+      "value": false
+    },
+    {
+      "key": "dnd5e.disableExhaustion",
+      "scope": "world",
+      "name": "Disable exhaustion automation",
+      "value": false
+    },
+    {
+      "key": "dnd5e.disableFalling",
+      "scope": "world",
+      "name": "Disable Falling Automation",
+      "value": false
+    },
+    {
+      "key": "dnd5e.encounterPlacementBehavior",
+      "scope": "world",
+      "name": "Placement Options",
+      "value": "none"
+    },
+    {
+      "key": "dnd5e.gridAlignedSquareTemplates",
+      "scope": "world",
+      "name": "Grid-Aligned Square Templates",
+      "value": true
+    },
+    {
+      "key": "dnd5e.initiativeDexTiebreaker",
+      "scope": "world",
+      "name": "Dexterity Tiebreaker",
+      "value": true
+    },
+    {
+      "key": "dnd5e.initiativeGroupCombatants",
+      "scope": "world",
+      "name": "Group Combatants",
+      "value": false
+    },
+    {
+      "key": "dnd5e.initiativeGroupRoll",
+      "scope": "world",
+      "name": "Roll Once per Creature",
+      "value": false
+    },
+    {
+      "key": "dnd5e.initiativeScore",
+      "scope": "world",
+      "name": "Initiative Score",
+      "value": "none"
+    },
+    {
+      "key": "dnd5e.metricLengthUnits",
+      "scope": "world",
+      "name": "Use Metric Length Units",
+      "value": false
+    },
+    {
+      "key": "dnd5e.metricVolumeUnits",
+      "scope": "world",
+      "name": "Use Metric Volume Units",
+      "value": false
+    },
+    {
+      "key": "dnd5e.metricWeightUnits",
+      "scope": "world",
+      "name": "Use Metric Weight Units",
+      "value": false
+    },
+    {
+      "key": "dnd5e.movementAutomation",
+      "scope": "world",
+      "name": "Movement Automation",
+      "value": "full"
+    },
+    {
+      "key": "dnd5e.packSourceConfiguration",
+      "scope": "world",
+      "name": "Pack Source Configuration",
+      "value": {
+        "champions-guild-automation.cga-summons": false
+      }
+    },
+    {
+      "key": "dnd5e.renownScore",
+      "scope": "world",
+      "name": "Renown Scores",
+      "value": false
+    },
+    {
+      "key": "dnd5e.rulesVersion",
+      "scope": "world",
+      "name": "Rules Version",
+      "value": "modern"
+    },
+    {
+      "key": "dnd5e.senseVisionSync",
+      "scope": "world",
+      "name": "Sync Senses to Token Vision",
+      "value": true
+    },
+    {
+      "key": "dnd5e.tokenSizeSync",
+      "scope": "world",
+      "name": "Sync Token Size",
+      "value": true
+    },
+    {
+      "key": "midi-qol.ChatCardUpdates",
+      "scope": "world",
+      "name": "Chat card updates",
+      "value": "milestones"
+    },
+    {
+      "key": "midi-qol.ConfigSettings",
+      "scope": "world",
+      "value": {
+        "activationAutomation": "chat",
+        "activityNamePrefix": true,
+        "addDead": "overlay",
+        "addFakeDice": false,
+        "addSheetButtons": true,
+        "addWounded": null,
+        "addWoundedStyle": "none",
+        "allowActorUseMacro": true,
+        "allowUseMacro": true,
+        "attackPerTarget": false,
+        "autoApplyDamage": "yesCard",
+        "autoCEEffects": "itempri",
+        "autoCheckHit": "all",
+        "autoCheckSaves": "all",
+        "autoCompleteWorkflow": true,
+        "autoFastForward": [
+          "attack",
+          "damage",
+          "skill",
+          "tool"
+        ],
+        "autoItemEffects": "applyRemove",
+        "autoRemoveInstantaneousTemplate": true,
+        "autoRemoveSummonedCreature": true,
+        "autoRemoveTemplate": true,
+        "autoRollAttack": true,
+        "autoRollDamage": "onHit",
+        "autoTarget": "wallsBlockIgnoreDefeated",
+        "autoUndoTransformations": true,
+        "averageDamage": "none",
+        "blindRollDisplay": "hidden",
+        "chatCardSummaries": "never",
+        "checkTwoHanded": true,
+        "collapsibleTargets": false,
+        "coloredBorders": "none",
+        "concentrationAutomation": false,
+        "concentrationIncapacitatedConditionCheck": true,
+        "conditionEditorEnabled": true,
+        "rulesTextFill": true,
+        "confirmAmmunition": false,
+        "confirmAttackDamage": "none",
+        "constrainTemplatePlacement": false,
+        "consumeResource": "none",
+        "criticalDamage": "default",
+        "criticalDamageGM": "default",
+        "damageImmunities": "immunityPhysical",
+        "damageImmunityMultiplier": 0,
+        "damageResistanceMultiplier": 0.5,
+        "damageVulnerabilityMultiplier": 2,
+        "defaultOtherActivity": "auto",
+        "defaultSaveMult": 0.5,
+        "displayProperties": true,
+        "doConcentrationCheck": "chat",
+        "doReactions": "all",
+        "enforceBonusActions": "displayOnly",
+        "enforceDeathSaves": true,
+        "enforceReactions": "displayOnly",
+        "enforceSingleWeaponTarget": true,
+        "gmAttackDamageCards": false,
+        "gmAttackDisplay": "hitMissCrit",
+        "gmAttackDsn": "none",
+        "gmAutoAttack": true,
+        "gmAutoDamage": "onHit",
+        "gmAutoFastForward": [
+          "attack",
+          "damage",
+          "check",
+          "save",
+          "skill",
+          "tool"
+        ],
+        "gmConfirmAmmunition": false,
+        "gmConsumeResource": "none",
+        "gmDamageDisplay": "totalOnly",
+        "gmDamageDsn": "none",
+        "gmDoReactions": "all",
+        "gmRemoveButtons": "all",
+        "gmRequireAmmunition": false,
+        "griddedGridless": false,
+        "gridlessFudge": 0,
+        "hideNPCNames": "",
+        "highLightCriticalAttackOnly": false,
+        "highlightSuccess": true,
+        "ignoreSpellReactionRestriction": false,
+        "itemTypeList": [
+          "weapon",
+          "equipment",
+          "consumable",
+          "tool",
+          "loot",
+          "class",
+          "spell",
+          "feat",
+          "backpack"
+        ],
+        "keepRollStats": true,
+        "markNonPlayerDefeated": true,
+        "markPlayerDefeated": false,
+        "mergeCardCondensed": true,
+        "mergeCardMulti": false,
+        "midiDeadCondition": "dead",
+        "midiPropertiesTabRole": "0",
+        "midiUnconsciousCondition": "unconscious",
+        "midiWoundedCondition": "none",
+        "optionalRules": {
+          "actionSpecialDurationImmediate": true,
+          "activeDefence": false,
+          "activeDefenceModifier": 12,
+          "activeDefenceShow": "self",
+          "activeDefenceDC": true,
+          "autoRerollInitiative": false,
+          "challengeModeArmor": "none",
+          "checkFlanking": "off",
+          "flankingBonus": "advantage",
+          "flankingRequiresVisibility": false,
+          "showFlankingHighlight": false,
+          "checkRange": "longfail",
+          "targetMustBeSeen": "enforce",
+          "conditionRules": false,
+          "coverCalculation": "none",
+          "criticalNat20": false,
+          "criticalSaves": false,
+          "displayBonusRolls": true,
+          "distanceIncludesHeight": true,
+          "distanceMeasurement": "center",
+          "mountedUseMountSpace": true,
+          "hiddenAdvantage": "perObserver",
+          "incapacitated": "nothing",
+          "invisAdvantage": "RAW2024",
+          "invisVision": false,
+          "maxDRValue": true,
+          "nearbyAllyRanged": 0,
+          "nearbyFoe": 5,
+          "optionalCritRule": -1,
+          "vitalityItem": "",
+          "vitalityDeadCondition": "dead",
+          "vitalityDeathRequires": "vitalityOnly",
+          "visionTestHeight": "center",
+          "templateOriginHeight": "base",
+          "templatePlacedOrigin": "floor",
+          "surfaceOcclusion": true,
+          "wallsBlockRange": "center"
+        },
+        "optionalRulesEnabled": true,
+        "paranoidGM": false,
+        "playerCardDamageDifferent": true,
+        "playerDamageCard": "none",
+        "playerRequireAmmunition": false,
+        "playerRollSaves": "noneDialogPrivate",
+        "playerSaveTimeout": 30,
+        "playerStatsOnly": true,
+        "preferredGM": "P7sysBJdMHxAPDcm",
+        "rangeTarget": "alwaysIgnoreDefeated",
+        "reactionTimeout": 15,
+        "recordAOO": "all",
+        "removeButtons": "all",
+        "removeConcentration": true,
+        "removeConcentrationEffects": "effectsTemplates",
+        "requireMagical": "off",
+        "requiresTargets": "combat",
+        "rollAlternate": "adv",
+        "rollChecksBlind": [],
+        "rollNPCLinkedSaves": "auto",
+        "rollNPCSaves": "auto",
+        "rollSavesBlind": [
+          "death"
+        ],
+        "rollSkillsBlind": [],
+        "saveDROrder": "DRSaveDr",
+        "saveStatsEvery": 20,
+        "saveSummaryStyle": "midi",
+        "savesBeforeDamage": false,
+        "showAttackRollDetails": true,
+        "showFastForward": true,
+        "showItemDetails": "pc",
+        "showReactionAttackRoll": "none",
+        "showReactionChatMessage": false,
+        "singleConcentrationRoll": true,
+        "singleDamageCalculation": true,
+        "tempHPDamageConcentrationCheck": true,
+        "templateSnapping": "full",
+        "undoChatColor": "Delete",
+        "undoWorkflow": false,
+        "useCustomSounds": false,
+        "usePlayerPortrait": false,
+        "useTokenNames": true,
+        "waitForDamageApplication": true,
+        "rulesTextCompendium": "",
+        "playerWaitGM": true,
+        "playerWaitShowPlayers": true,
+        "playerWaitGambit": false,
+        "addChatDamageButtons": "none"
+      }
+    },
+    {
+      "key": "midi-qol.Debug",
+      "scope": "world",
+      "name": "Enable debug",
+      "value": "none"
+    },
+    {
+      "key": "midi-qol.DragDropTarget",
+      "scope": "world",
+      "name": "Drag and Drop Targeting",
+      "value": false
+    },
+    {
+      "key": "midi-qol.playerControlsInvisibleTokens",
+      "scope": "world",
+      "name": "Players control owned hidden tokens",
+      "value": false
+    },
+    {
+      "key": "midi-qol.showGM",
+      "scope": "world",
+      "name": "GM Sees all whispered messages",
+      "value": true
+    },
+    {
+      "key": "midi-qol.UseWeakReferences",
+      "scope": "world",
+      "name": "Use Weak References for Workflows",
+      "value": false
+    }
+  ]
+}
