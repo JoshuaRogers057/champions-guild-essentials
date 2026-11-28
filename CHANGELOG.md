@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: installing the pack didn't offer to install Midi QOL and DAE automatically. Foundry keeps the first entry it
+  meets for each required mod, and Champions Guild Automation (listed first) requires them without an install link, so
+  Foundry looked them up in its package listing, got old versions (14.0.x) and gave up. Required mods are now listed
+  base-first (socketlib, libWrapper, DAE, Midi QOL, CAT, then the rest), so the pinned tested versions are used.
+- `tools/update-requirements.ps1` now keeps that order automatically.
+
 ## 1.0.0
 
 - First release. Requires the Champions Guild mod list at the tested versions (or newer): Champions Guild Automation

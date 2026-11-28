@@ -71,6 +71,27 @@ for ( const rel of requires ) {
   console.log(`${before === pkg.version ? "  " : "->"} ${rel.id.padEnd(28)} ${String(before ?? "-").padEnd(10)} -> ${pkg.version}`);
 }
 
+// Order: a mod's own requirements before the mod. Foundry's dependency installer walks this list (and each listed
+// mod's requirements) and keeps the FIRST entry it meets for an id. If CGA came first, its link-less "midi-qol >=
+// 14.7.0" would send Foundry to the package listing (which offers 14.0.20), fail, and hide our pinned midi-qol link.
+const installedDeps = id => {
+  const file = path.join(dataPath, "modules", id, "module.json");
+  return fs.existsSync(file) ? (readJSON(file).relationships?.requires ?? []).map(r => r.id) : [];
+};
+const ids = new Set(requires.map(r => r.id));
+const ordered = [];
+const visit = (rel, seen = new Set()) => {
+  if ( ordered.includes(rel) || seen.has(rel.id) ) return;
+  seen.add(rel.id);
+  for ( const dep of installedDeps(rel.id) ) {
+    if ( ids.has(dep) ) visit(requires.find(r => r.id === dep), seen);
+  }
+  ordered.push(rel);
+};
+for ( const rel of requires ) visit(rel);
+requires.splice(0, requires.length, ...ordered);
+console.log(`\nInstall order: ${requires.map(r => r.id).join(", ")}\n`);
+
 for ( const rel of manifest.relationships.systems ?? [] ) {
   const file = path.join(dataPath, "systems", rel.id, "system.json");
   if ( !fs.existsSync(file) ) continue;

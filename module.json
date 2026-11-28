@@ -4,7 +4,9 @@
   "description": "One install for the Champions Guild server mod list. Requires every mod the guild runs, pinned to the versions we have tested, checks each world for missing or untested versions, and offers the guild's recommended settings the first time a world loads it.",
   "version": "1.0.0",
   "authors": [
-    { "name": "Joshua Rogers" }
+    {
+      "name": "Joshua Rogers"
+    }
   ],
   "compatibility": {
     "minimum": "14",
@@ -22,93 +24,131 @@
       {
         "id": "dnd5e",
         "type": "system",
-        "compatibility": { "minimum": "6.1.2", "verified": "6.1.2" }
+        "compatibility": {
+          "minimum": "6.1.2",
+          "verified": "6.1.2"
+        }
       }
     ],
     "requires": [
       {
-        "id": "champions-guild-automation",
+        "id": "socketlib",
         "type": "module",
-        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.47.0/module.json",
-        "compatibility": { "minimum": "0.47.0", "verified": "0.47.0" },
-        "reason": "Champions Guild spell, feat, class feature, item and species automation."
+        "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/download/v1.1.4/module.json",
+        "compatibility": {
+          "verified": "v1.1.4"
+        },
+        "reason": "Library needed by midi-qol, DAE, Token Action HUD and the Champions Guild modules."
       },
       {
-        "id": "cat",
+        "id": "lib-wrapper",
         "type": "module",
-        "manifest": "https://github.com/chrisk123999/covens-automation-toolkit/releases/download/0.1.10/module.json",
-        "compatibility": { "minimum": "0.1.10", "verified": "0.1.10" },
-        "reason": "Coven's Automation Toolkit applies the automations to actors."
-      },
-      {
-        "id": "midi-qol",
-        "type": "module",
-        "manifest": "https://github.com/tposney/midi-qol/releases/download/v14.7.1/module.json",
-        "compatibility": { "minimum": "14.7.1", "verified": "14.7.1" },
-        "reason": "Runs attack, damage and save workflows."
+        "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/download/v1.13.5.1/module.json",
+        "compatibility": {
+          "minimum": "1.13.5.1",
+          "verified": "1.13.5.1"
+        },
+        "reason": "Library needed by midi-qol, DAE, CAT and Champions Guild Automation."
       },
       {
         "id": "dae",
         "type": "module",
         "manifest": "https://github.com/tposney/dae/releases/download/v14.6.10/module.json",
-        "compatibility": { "minimum": "14.6.10", "verified": "14.6.10" },
+        "compatibility": {
+          "minimum": "14.6.10",
+          "verified": "14.6.10"
+        },
         "reason": "Dynamic Active Effects, used by midi-qol and the automations."
+      },
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "manifest": "https://github.com/tposney/midi-qol/releases/download/v14.7.1/module.json",
+        "compatibility": {
+          "minimum": "14.7.1",
+          "verified": "14.7.1"
+        },
+        "reason": "Runs attack, damage and save workflows."
+      },
+      {
+        "id": "cat",
+        "type": "module",
+        "manifest": "https://github.com/chrisk123999/covens-automation-toolkit/releases/download/0.1.10/module.json",
+        "compatibility": {
+          "minimum": "0.1.10",
+          "verified": "0.1.10"
+        },
+        "reason": "Coven's Automation Toolkit applies the automations to actors."
+      },
+      {
+        "id": "champions-guild-automation",
+        "type": "module",
+        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.47.0/module.json",
+        "compatibility": {
+          "minimum": "0.47.0",
+          "verified": "0.47.0"
+        },
+        "reason": "Champions Guild spell, feat, class feature, item and species automation."
       },
       {
         "id": "cg-session-stats",
         "type": "module",
         "manifest": "https://github.com/JoshuaRogers057/cg-session-stats/releases/download/v14-0.9.2/module.json",
-        "compatibility": { "minimum": "0.9.2", "verified": "0.9.2" },
+        "compatibility": {
+          "minimum": "0.9.2",
+          "verified": "0.9.2"
+        },
         "reason": "Session stats for the Champions Guild website."
       },
       {
         "id": "combat-tracker-dock",
         "type": "module",
         "manifest": "https://github.com/theripper93/combat-tracker-dock/releases/download/5.0.5/module.json",
-        "compatibility": { "minimum": "5.0.5", "verified": "5.0.5" },
+        "compatibility": {
+          "minimum": "5.0.5",
+          "verified": "5.0.5"
+        },
         "reason": "Carousel Combat Tracker."
       },
       {
         "id": "dice-calculator",
         "type": "module",
         "manifest": "https://github.com/mclemente/fvtt-dice-tray/releases/download/4.0.7/module.json",
-        "compatibility": { "minimum": "4.0.7", "verified": "4.0.7" },
+        "compatibility": {
+          "minimum": "4.0.7",
+          "verified": "4.0.7"
+        },
         "reason": "Dice Tray under the chat log."
       },
       {
         "id": "tidy5e-sheet",
         "type": "module",
         "manifest": "https://github.com/kgar/foundry-vtt-tidy-5e-sheets/releases/download/v15.0.1/module.json",
-        "compatibility": { "minimum": "15.0.1", "verified": "15.0.1" },
+        "compatibility": {
+          "minimum": "15.0.1",
+          "verified": "15.0.1"
+        },
         "reason": "Tidy 5e character sheets."
       },
       {
         "id": "token-action-hud-core",
         "type": "module",
         "manifest": "https://github.com/Larkinabout/fvtt-token-action-hud-core/releases/download/2.1.2/module.json",
-        "compatibility": { "minimum": "2.1.2", "verified": "2.1.2" },
+        "compatibility": {
+          "minimum": "2.1.2",
+          "verified": "2.1.2"
+        },
         "reason": "Token Action HUD (core half)."
       },
       {
         "id": "token-action-hud-dnd5e",
         "type": "module",
         "manifest": "https://github.com/Larkinabout/fvtt-token-action-hud-dnd5e/releases/download/2.2.0/module.json",
-        "compatibility": { "minimum": "2.2.0", "verified": "2.2.0" },
+        "compatibility": {
+          "minimum": "2.2.0",
+          "verified": "2.2.0"
+        },
         "reason": "Token Action HUD (D&D 5e half)."
-      },
-      {
-        "id": "lib-wrapper",
-        "type": "module",
-        "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/download/v1.13.5.1/module.json",
-        "compatibility": { "minimum": "1.13.5.1", "verified": "1.13.5.1" },
-        "reason": "Library needed by midi-qol, DAE, CAT and Champions Guild Automation."
-      },
-      {
-        "id": "socketlib",
-        "type": "module",
-        "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/download/v1.1.4/module.json",
-        "compatibility": { "verified": "v1.1.4" },
-        "reason": "Library needed by midi-qol, DAE, Token Action HUD and the Champions Guild modules."
       }
     ]
   },
