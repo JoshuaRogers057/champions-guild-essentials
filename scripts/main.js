@@ -2,7 +2,8 @@
  * Champions Guild Essentials
  *
  * 1. Mod check: compares every module in module.json `relationships.requires` (plus Foundry and dnd5e) with the
- *    versions the guild tested, and shows the GM what is missing, turned off, too old or newer than tested.
+ *    versions the guild tested, and shows the GM what is missing, turned off or too old. The tested version is a
+ *    minimum: a newer version is fine and raises no warning.
  * 2. Settings preset: presets/settings.json holds the guild's recommended settings. The first time a world loads a
  *    new preset version, the GM gets a dialog to apply them (nothing is locked; they can change anything after).
  *    Personal (client/user) settings in the preset are filled in once per player, only where the player has never
@@ -121,7 +122,7 @@ async function reloadPrompt(world) {
 const STATUS = {
   ok:       { level: "ok",    icon: "fa-circle-check",         text: "OK" },
   between:  { level: "ok",    icon: "fa-circle-check",         text: "OK (older than tested, still allowed)" },
-  newer:    { level: "warn",  icon: "fa-triangle-exclamation", text: "Newer than the tested version" },
+  newer:    { level: "ok",    icon: "fa-circle-check",         text: "OK (newer than tested)" },
   inactive: { level: "warn",  icon: "fa-power-off",            text: "Installed but turned off in this world" },
   old:      { level: "error", icon: "fa-circle-xmark",         text: "Older than required" },
   toonew:   { level: "error", icon: "fa-circle-xmark",         text: "Newer than the highest allowed version" },
@@ -145,7 +146,7 @@ export function checkMods() {
   const self = game.modules.get(ID);
   const rows = [];
 
-  // Foundry core: only "newer than tested" matters here; the manifest's own compatibility already blocks the rest.
+  // Foundry core: shown for reference; the manifest's own compatibility already blocks versions that are too old.
   const coreTested = self.compatibility?.verified;
   const coreVersion = game.release.version;
   rows.push({
@@ -222,7 +223,7 @@ class StatusApp extends ApplicationV2 {
       ? `<p class="cge-summary cge-warn"><i class="fa-solid fa-triangle-exclamation"></i>
           ${problems.length} item${problems.length === 1 ? " needs" : "s need"} a look.</p>`
       : `<p class="cge-summary cge-ok"><i class="fa-solid fa-circle-check"></i>
-          Everything matches the versions the guild tested.</p>`;
+          Every mod is at the version the guild tested, or newer.</p>`;
 
     return `
       ${summary}
@@ -239,8 +240,8 @@ class StatusApp extends ApplicationV2 {
           <li>Return to Setup, open <em>Add-on Modules</em>, and uninstall that mod.</li>
           <li>Click <em>Install Module</em>, paste the link into <em>Manifest URL</em> at the bottom, and click <em>Install</em>.</li>
         </ol>
-        <p>"Newer than the tested version" mods usually still work. Keep them unless something breaks, and let the
-          guild know so the pack can be updated.</p>
+        <p>The tested version is the lowest one the pack accepts. A newer version is fine: keep it unless something
+          breaks, and let the guild know if it does.</p>
       </details>
       <footer class="cge-footer">
         ${inactive.length > 1 ? `<button type="button" data-action="enableAll"><i class="fa-solid fa-power-off"></i> Turn on all (${inactive.length})</button>` : ""}
@@ -659,7 +660,7 @@ class CaptureApp extends ApplicationV2 {
 Hooks.once("init", () => {
   game.settings.register(ID, "showStatusOnLoad", {
     name: "Show the mod check when something is wrong",
-    hint: "When a GM loads the world and a required mod is missing, turned off, too old or newer than tested, open the mod check window.",
+    hint: "When a GM loads the world and a required mod is missing, turned off or too old, open the mod check window. Newer versions are fine.",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(ID, "statusDismissed", { scope: "world", config: false, type: String, default: "" });
@@ -701,7 +702,7 @@ Hooks.once("ready", async () => {
 
   const rows = checkMods();
   const signature = problemSignature(rows);
-  if ( !signature ) console.log(`${TITLE} | All mods match the tested versions.`);
+  if ( !signature ) console.log(`${TITLE} | All mods are at the tested versions or newer.`);
   else {
     console.warn(`${TITLE} | Mod check:`, rows.filter(r => r.level !== "ok").map(r => `${r.title}: ${r.text}`));
     if ( game.settings.get(ID, "showStatusOnLoad") && (signature !== game.settings.get(ID, "statusDismissed")) ) {

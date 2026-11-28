@@ -1,9 +1,9 @@
 {
   "name": "Champions Guild recommended settings",
-  "version": 1,
+  "version": 2,
   "captured": {
     "world": "A House Divided",
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
     "modules": {
@@ -507,7 +507,7 @@
         "autoUndoTransformations": true,
         "averageDamage": "none",
         "blindRollDisplay": "hidden",
-        "chatCardSummaries": "never",
+        "chatCardSummaries": "always",
         "checkTwoHanded": true,
         "collapsibleTargets": false,
         "coloredBorders": "none",
@@ -627,7 +627,6 @@
         "playerRollSaves": "noneDialogPrivate",
         "playerSaveTimeout": 30,
         "playerStatsOnly": true,
-        "preferredGM": "P7sysBJdMHxAPDcm",
         "rangeTarget": "alwaysIgnoreDefeated",
         "reactionTimeout": 15,
         "recordAOO": "all",

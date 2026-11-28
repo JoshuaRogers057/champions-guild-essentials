@@ -18,7 +18,7 @@ Foundry offers to turn on all of its required mods at the same time.
 
 | Mod | Tested version |
 | --- | --- |
-| Champions Guild Automation | 0.47.0 |
+| Champions Guild Automation | 0.48.1 |
 | Coven's Automation Toolkit | 0.1.10 |
 | Midi QOL | 14.7.1 |
 | Dynamic effects using Active Effects (DAE) | 14.6.10 |
@@ -38,7 +38,8 @@ are listed because the other mods need them, and Foundry doesn't install a depen
 ## In the world
 
 * **Mod check.** When a GM loads the world and something is off, a window lists each mod with its installed and tested
-  version: missing, turned off in this world (one click turns it on), too old, or newer than tested. "Copy install link"
+  version: missing, turned off in this world (one click turns it on) or too old. Newer than tested is fine and raises
+  no warning. "Copy install link"
   copies a link that installs exactly the tested version. Open it any time from **Configure Settings → Champions Guild
   Essentials → Check mods**.
 * **Recommended settings.** The first time a world loads a new settings preset, the GM gets a list of the guild's
