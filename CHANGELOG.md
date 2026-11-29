@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Requires **Champions Guild Automation 0.53.0**: 2024 content only, and repairs items that were linked to 2014 spells.
+
 ## 1.1.0
 
 - **Works on two sets of versions** (see the README): Foundry 14.370 or 14.371 with dnd5e 6.1.2 and the newest mods, or

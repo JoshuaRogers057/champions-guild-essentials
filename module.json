@@ -83,10 +83,10 @@
       {
         "id": "champions-guild-automation",
         "type": "module",
-        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.52.0/module.json",
+        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.53.0/module.json",
         "compatibility": {
-          "minimum": "0.52.0",
-          "verified": "0.52.0"
+          "minimum": "0.53.0",
+          "verified": "0.53.0"
         },
         "reason": "Champions Guild spell, feat, class feature, item and species automation."
       },
