@@ -1,6 +1,18 @@
 # Champions Guild Essentials
 
-One install for the Champions Guild server mod list (Foundry VTT 14, D&D 5e 6.1).
+One install for the Champions Guild server mod list. It works on two sets of versions:
+
+| | Newest | Older (dnd5e 6.0) |
+| --- | --- | --- |
+| Foundry | 14.370 or 14.371 | 14.370 |
+| dnd5e | 6.1.2 | 6.0.6 |
+| Midi QOL | 14.7.1 | 14.6.8 to 14.6.15 |
+| DAE | 14.6.10 | 14.6.7 or newer |
+| Coven's Automation Toolkit | 0.1.10 or 0.1.11 | 0.1.8 |
+| Tidy 5e Sheets | 15.0.1 | 14.4.x |
+
+A new install gets the newest set. The Forge currently stops at Foundry 14.370, which runs either one. Already on dnd5e
+6.0? Keep your mods; the mod check knows which versions belong with it. Don't mix the two columns.
 
 ## Installing
 
@@ -18,8 +30,8 @@ Foundry offers to turn on all of its required mods at the same time.
 
 | Mod | Tested version |
 | --- | --- |
-| Champions Guild Automation | 0.48.1 |
-| Coven's Automation Toolkit | 0.1.10 |
+| Champions Guild Automation | 0.52.0 |
+| Coven's Automation Toolkit | 0.1.11 |
 | Midi QOL | 14.7.1 |
 | Dynamic effects using Active Effects (DAE) | 14.6.10 |
 | Session Stats - Champions Guild | 0.9.2 |
@@ -31,7 +43,7 @@ Foundry offers to turn on all of its required mods at the same time.
 | libWrapper | 1.13.5.1 |
 | socketlib | v1.1.4 |
 
-Each mod must be **this version or newer** (and dnd5e 6.1.2 or newer). If one you already had is older, Foundry won't
+Each mod must be **this version or newer** (the table above lists what dnd5e 6.0 worlds need instead). If one you already had is older, Foundry won't
 turn on Champions Guild Essentials until you update it: use **Update All** in Add-on Modules. libWrapper and socketlib
 are listed because the other mods need them, and Foundry doesn't install a dependency's own dependencies.
 

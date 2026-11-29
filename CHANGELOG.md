@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- **Works on two sets of versions** (see the README): Foundry 14.370 or 14.371 with dnd5e 6.1.2 and the newest mods, or
+  Foundry 14.370 with dnd5e 6.0.6 and the mods made for it. The Forge currently stops at 14.370, which runs either one.
+- The mod check knows which versions belong with the world's dnd5e. A mod that's too new for it is flagged, with a link to
+  the version that fits.
+- Requires **Champions Guild Automation 0.52.0** (was 0.48.1), the first version made for both.
+- New installs get **Coven's Automation Toolkit 0.1.11**; 0.1.10 is still fine.
+
 ## 1.0.2
 
 - Requires **Champions Guild Automation 0.48.1** or newer (was 0.47.0). That version keeps saving throws condensed

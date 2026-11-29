@@ -125,7 +125,7 @@ const STATUS = {
   newer:    { level: "ok",    icon: "fa-circle-check",         text: "OK (newer than tested)" },
   inactive: { level: "warn",  icon: "fa-power-off",            text: "Installed but turned off in this world" },
   old:      { level: "error", icon: "fa-circle-xmark",         text: "Older than required" },
-  toonew:   { level: "error", icon: "fa-circle-xmark",         text: "Newer than the highest allowed version" },
+  toonew:   { level: "error", icon: "fa-circle-xmark",         text: "Too new for this world's dnd5e version" },
   missing:  { level: "error", icon: "fa-circle-xmark",         text: "Not installed" }
 };
 
@@ -136,6 +136,19 @@ function versionState(installed, { minimum, verified, maximum } = {}) {
   if ( verified && isNewerVersion(installed, verified) ) return "newer";
   if ( verified && isNewerVersion(verified, installed) ) return "between";
   return "ok";
+}
+
+/**
+ * The versions a required mod should have in this world. The pack supports two sets: dnd5e 6.1+ with the newest mods,
+ * and dnd5e 6.0 with the last releases made for it (module.json flags.champions-guild-essentials.legacy). The manifest's own
+ * minimums are the lower set's, so Foundry lets the pack run on either; this check applies the right one.
+ */
+function wantedVersions(rel) {
+  const legacy = game.modules.get(ID).flags?.[ID]?.legacy;
+  const compat = rel.compatibility ?? {};
+  if ( !legacy?.modules?.[rel.id] ) return { ...compat, manifest: rel.manifest };
+  if ( isNewerVersion(legacy.below, game.system.version) ) return { manifest: rel.manifest, ...legacy.modules[rel.id] };
+  return { ...compat, minimum: legacy.current?.[rel.id] ?? compat.verified, manifest: rel.manifest };
 }
 
 /**
@@ -166,12 +179,12 @@ export function checkMods() {
   for ( const rel of self.relationships.requires ?? [] ) {
     if ( (rel.type ?? "module") !== "module" ) continue;
     const mod = game.modules.get(rel.id);
-    const compat = rel.compatibility ?? {};
+    const compat = wantedVersions(rel);
     let state = versionState(mod?.version, compat);
     if ( mod && !mod.active && STATUS[state].level !== "error" ) state = "inactive";
     rows.push({
       id: rel.id, title: mod?.title ?? rel.id, kind: "module", installed: mod?.version ?? null, active: !!mod?.active,
-      tested: compat.verified, minimum: compat.minimum, maximum: compat.maximum, manifest: rel.manifest,
+      tested: compat.verified, minimum: compat.minimum, maximum: compat.maximum, manifest: compat.manifest,
       reason: rel.reason, state
     });
   }
