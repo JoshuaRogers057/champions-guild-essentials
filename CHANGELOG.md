@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- Requires **Champions Guild Automation 0.54.0**. Version 0.53.0 broke importing characters from the website; 0.54.0 fixes it
+  and repairs characters imported in between.
+
 ## 1.1.1
 
 - Requires **Champions Guild Automation 0.53.0**: 2024 content only, and repairs items that were linked to 2014 spells.
