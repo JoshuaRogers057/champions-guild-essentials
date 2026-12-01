@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Requires **Champions Guild Automation 0.56.0** (conditions and Dodge affect rolls, Help for familiars).
+
 ## 1.2.0
 
 - Needs **Foundry 14.370 or newer and dnd5e 6.1 or newer**. dnd5e 6.0 is no longer supported.
