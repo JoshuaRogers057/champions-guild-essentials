@@ -139,19 +139,6 @@ function versionState(installed, { minimum, verified, maximum } = {}) {
 }
 
 /**
- * The versions a required mod should have in this world. The pack supports two sets: dnd5e 6.1+ with the newest mods,
- * and dnd5e 6.0 with the last releases made for it (module.json flags.champions-guild-essentials.legacy). The manifest's own
- * minimums are the lower set's, so Foundry lets the pack run on either; this check applies the right one.
- */
-function wantedVersions(rel) {
-  const legacy = game.modules.get(ID).flags?.[ID]?.legacy;
-  const compat = rel.compatibility ?? {};
-  if ( !legacy?.modules?.[rel.id] ) return { ...compat, manifest: rel.manifest };
-  if ( isNewerVersion(legacy.below, game.system.version) ) return { manifest: rel.manifest, ...legacy.modules[rel.id] };
-  return { ...compat, minimum: legacy.current?.[rel.id] ?? compat.verified, manifest: rel.manifest };
-}
-
-/**
  * Check Foundry, the system and every required module.
  * @returns {object[]} rows: {id, title, installed, tested, minimum, manifest, state, active}
  */
@@ -179,7 +166,7 @@ export function checkMods() {
   for ( const rel of self.relationships.requires ?? [] ) {
     if ( (rel.type ?? "module") !== "module" ) continue;
     const mod = game.modules.get(rel.id);
-    const compat = wantedVersions(rel);
+    const compat = { ...(rel.compatibility ?? {}), manifest: rel.manifest };
     let state = versionState(mod?.version, compat);
     if ( mod && !mod.active && STATUS[state].level !== "error" ) state = "inactive";
     rows.push({

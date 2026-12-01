@@ -9,7 +9,7 @@
     }
   ],
   "compatibility": {
-    "minimum": "14",
+    "minimum": "14.370",
     "verified": "14.371",
     "maximum": "14"
   },
@@ -25,7 +25,7 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "6.0.6",
+          "minimum": "6.1.0",
           "verified": "6.1.2"
         }
       }
@@ -55,7 +55,7 @@
         "type": "module",
         "manifest": "https://github.com/tposney/dae/releases/download/v14.6.10/module.json",
         "compatibility": {
-          "minimum": "14.6.7",
+          "minimum": "14.6.10",
           "verified": "14.6.10"
         },
         "reason": "Dynamic Active Effects, used by midi-qol and the automations."
@@ -65,7 +65,7 @@
         "type": "module",
         "manifest": "https://github.com/tposney/midi-qol/releases/download/v14.7.1/module.json",
         "compatibility": {
-          "minimum": "14.6.8",
+          "minimum": "14.7.1",
           "verified": "14.7.1"
         },
         "reason": "Runs attack, damage and save workflows."
@@ -75,7 +75,7 @@
         "type": "module",
         "manifest": "https://github.com/chrisk123999/covens-automation-toolkit/releases/download/0.1.11/module.json",
         "compatibility": {
-          "minimum": "0.1.8",
+          "minimum": "0.1.10",
           "verified": "0.1.11"
         },
         "reason": "Coven's Automation Toolkit applies the automations to actors."
@@ -83,10 +83,10 @@
       {
         "id": "champions-guild-automation",
         "type": "module",
-        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.54.0/module.json",
+        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.55.0/module.json",
         "compatibility": {
-          "minimum": "0.54.0",
-          "verified": "0.54.0"
+          "minimum": "0.55.0",
+          "verified": "0.55.0"
         },
         "reason": "Champions Guild spell, feat, class feature, item and species automation."
       },
@@ -125,7 +125,7 @@
         "type": "module",
         "manifest": "https://github.com/kgar/foundry-vtt-tidy-5e-sheets/releases/download/v15.0.1/module.json",
         "compatibility": {
-          "minimum": "14.4.0",
+          "minimum": "15.0.1",
           "verified": "15.0.1"
         },
         "reason": "Tidy 5e character sheets."
@@ -151,40 +151,6 @@
         "reason": "Token Action HUD (D&D 5e half)."
       }
     ]
-  },
-  "flags": {
-    "champions-guild-essentials": {
-      "legacy": {
-        "below": "6.1.0",
-        "modules": {
-          "midi-qol": {
-            "minimum": "14.6.8",
-            "verified": "14.6.15",
-            "maximum": "14.6.999",
-            "manifest": "https://github.com/tposney/midi-qol/releases/download/v14.6.15/module.json"
-          },
-          "cat": {
-            "minimum": "0.1.8",
-            "verified": "0.1.8",
-            "maximum": "0.1.8",
-            "manifest": "https://github.com/chrisk123999/covens-automation-toolkit/releases/download/0.1.8/module.json"
-          },
-          "dae": {
-            "minimum": "14.6.7",
-            "verified": "14.6.10"
-          },
-          "tidy5e-sheet": {
-            "minimum": "14.4.0",
-            "verified": "14.4.3",
-            "maximum": "14.999",
-            "manifest": "https://github.com/kgar/foundry-vtt-tidy-5e-sheets/releases/download/v14.4.3/module.json"
-          }
-        },
-        "current": {
-          "cat": "0.1.10"
-        }
-      }
-    }
   },
   "url": "https://github.com/JoshuaRogers057/champions-guild-essentials",
   "manifest": "https://github.com/JoshuaRogers057/champions-guild-essentials/releases/latest/download/module.json",

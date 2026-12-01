@@ -48,9 +48,6 @@ for ( const id of adds ) {
   if ( !requires.some(r => r.id === id) ) requires.push({ id, type: "module", compatibility: {} });
 }
 
-// Mods with a dnd5e 6.0 version (flags.*.legacy): their minimum, and dnd5e's, stays at the older set's.
-const legacy = manifest.flags?.[manifest.id]?.legacy;
-
 let problems = 0;
 for ( const rel of requires ) {
   const file = path.join(dataPath, "modules", rel.id, "module.json");
@@ -63,7 +60,7 @@ for ( const rel of requires ) {
   const before = rel.compatibility?.verified;
   rel.compatibility = NO_MINIMUM.has(rel.id)
     ? { verified: pkg.version }
-    : { minimum: legacy?.modules?.[rel.id] ? rel.compatibility?.minimum ?? pkg.version : pkg.version, verified: pkg.version };
+    : { minimum: pkg.version, verified: pkg.version };
   const pin = await pinnedManifest(pkg);
   if ( pin?.error ) {
     console.log(`!! ${rel.id} ${pkg.version}: pinned link ${pin.url} failed (${pin.error}); using the mod's own manifest`);
@@ -100,7 +97,7 @@ for ( const rel of manifest.relationships.systems ?? [] ) {
   if ( !fs.existsSync(file) ) continue;
   const pkg = readJSON(file);
   console.log(`   system ${rel.id.padEnd(21)} ${String(rel.compatibility?.verified ?? "-").padEnd(10)} -> ${pkg.version}`);
-  rel.compatibility = { minimum: legacy ? rel.compatibility?.minimum ?? pkg.version : pkg.version, verified: pkg.version };
+  rel.compatibility = { minimum: pkg.version, verified: pkg.version };
 }
 
 const app = readJSON(path.join(appPath, "package.json"));

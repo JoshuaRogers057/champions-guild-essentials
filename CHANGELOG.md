@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Needs **Foundry 14.370 or newer and dnd5e 6.1 or newer**. dnd5e 6.0 is no longer supported.
+- Requires **Champions Guild Automation 0.55.0**.
+
 ## 1.1.2
 
 - Requires **Champions Guild Automation 0.54.0**. Version 0.53.0 broke importing characters from the website; 0.54.0 fixes it
