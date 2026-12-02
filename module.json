@@ -2,7 +2,7 @@
   "id": "champions-guild-essentials",
   "title": "Champions Guild Essentials",
   "description": "One install for the Champions Guild server mod list. Requires every mod the guild runs, pinned to the versions we have tested, checks each world for missing or untested versions, and offers the guild's recommended settings the first time a world loads it.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "authors": [
     {
       "name": "Joshua Rogers"
@@ -154,7 +154,7 @@
   },
   "url": "https://github.com/JoshuaRogers057/champions-guild-essentials",
   "manifest": "https://github.com/JoshuaRogers057/champions-guild-essentials/releases/latest/download/module.json",
-  "download": "https://github.com/JoshuaRogers057/champions-guild-essentials/releases/download/v1.2.1/module.zip",
+  "download": "https://github.com/JoshuaRogers057/champions-guild-essentials/releases/download/v1.2.2/module.zip",
   "readme": "https://github.com/JoshuaRogers057/champions-guild-essentials/blob/main/README.md",
   "changelog": "https://github.com/JoshuaRogers057/champions-guild-essentials/blob/main/CHANGELOG.md",
   "license": "LICENSE"
