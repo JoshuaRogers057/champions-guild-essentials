@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- Requires **Champions Guild Automation 0.58.0** (nothing changes a character until Mass Apply, fewer chat messages,
+  only Champions Guild automations, Grave Ground squares, 900 lb haversack, Healer).
+
 ## 1.2.2
 
 - Requires **Champions Guild Automation 0.57.0** (Spirit Guardians and the other enemy zones, Grave Ground, Goggles of Night,
