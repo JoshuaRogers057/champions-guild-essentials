@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Requires **Champions Guild Automation 0.57.0** (Spirit Guardians and the other enemy zones, Grave Ground, Goggles of Night,
+  magic bags, website shields and Ioun Stones).
+
 ## 1.2.1
 
 - Requires **Champions Guild Automation 0.56.0** (conditions and Dodge affect rolls, Help for familiars).
