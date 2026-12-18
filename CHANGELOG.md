@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4
+
+- Requires **Champions Guild Automation 0.59.0** (the bug sweep: click-to-teleport, Wall of Fire placement, Tactical
+  Mind button, Soulknife Psionic Power, Moon Wild Shape and more). Update it in Add-on Modules, then Mass Apply each
+  character in CAT.
+
 ## 1.3.3
 
 - Raises the minimum versions to what the guild now runs: **Champions Guild Automation 0.58.9**, **Coven's Automation
