@@ -149,6 +149,108 @@
           "verified": "2.2.0"
         },
         "reason": "Token Action HUD (D&D 5e half)."
+      },
+      {
+        "id": "automated-conditions-5e",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.612.5.2",
+          "verified": "14.612.5.2"
+        },
+        "manifest": "https://github.com/thatlonelybugbear/automated-conditions-5e/releases/download/v14.612.5.2/module.json",
+        "reason": "Applies the advantage and disadvantage that conditions give (prone, blinded, restrained and the rest)."
+      },
+      {
+        "id": "wm5e",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.610.2",
+          "verified": "14.610.2"
+        },
+        "manifest": "https://github.com/thatlonelybugbear/wm5e/releases/download/v14.610.2/module.json",
+        "reason": "Weapon mastery properties (Topple, Vex, Sap and the rest), applied automatically. Needs Automated Conditions 5e."
+      },
+      {
+        "id": "hurry-up",
+        "type": "module",
+        "compatibility": {
+          "minimum": "4.0.0",
+          "verified": "4.0.0"
+        },
+        "manifest": "https://github.com/theripper93/hurry-up/releases/download/4.0.0/module.json",
+        "reason": "Turn timer for combat."
+      }
+    ],
+    "recommends": [
+      {
+        "id": "breaktime",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.01",
+          "verified": "14.01"
+        },
+        "manifest": "https://github.com/ironmonk108/breaktime/releases/latest/download/module.json",
+        "reason": "Lets players step away and shows who is on a break."
+      },
+      {
+        "id": "dice-so-nice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "6.4.6",
+          "verified": "6.4.6"
+        },
+        "manifest": "https://gitlab.com/riccisi/foundryvtt-dice-so-nice/-/raw/master/module/module.json",
+        "reason": "3D dice on screen."
+      },
+      {
+        "id": "nice-more-dice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.4.2",
+          "verified": "1.4.2"
+        },
+        "manifest": "https://raw.githubusercontent.com/LyncsCwtsh/fvtt-module-nice-more-dice/main/nice-more-dice/module.json",
+        "reason": "Extra dice sets for Dice So Nice!."
+      },
+      {
+        "id": "about-time",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.0.1",
+          "verified": "14.0.1"
+        },
+        "manifest": "https://gitlab.com/tposney/about-time/raw/v13/package/module.json",
+        "reason": "Game clock and timed events."
+      },
+      {
+        "id": "healthEstimate",
+        "type": "module",
+        "compatibility": {
+          "minimum": "36.2.3",
+          "verified": "36.2.3"
+        },
+        "manifest": "https://github.com/mclemente/healthEstimate/releases/download/36.2.3/module.json",
+        "reason": "Shows how hurt a creature looks without giving away its hit points."
+      },
+      {
+        "id": "image-hover",
+        "type": "module",
+        "compatibility": {
+          "minimum": "3.2",
+          "verified": "3.2"
+        },
+        "manifest": "https://github.com/Eriku33/Foundry-VTT-Image-Hover/releases/download/3.2/module.json",
+        "reason": "Shows a token's art when you hover over it."
+      },
+      {
+        "id": "monks-tokenbar",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.01",
+          "verified": "14.01"
+        },
+        "manifest": "https://github.com/ironmonk108/monks-tokenbar/releases/latest/download/module.json",
+        "reason": "Bar of the party's tokens; the GM can request rolls from it, and Session Stats reads those results."
       }
     ]
   },

@@ -1,13 +1,16 @@
 {
   "name": "Champions Guild recommended settings",
-  "version": 2,
+  "version": 3,
   "captured": {
     "world": "A House Divided",
-    "date": "2026-11-28",
+    "date": "2026-12-18",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
     "modules": {
-      "midi-qol": "14.7.1"
+      "dae": "14.6.13",
+      "hurry-up": "4.0.0",
+      "midi-qol": "14.7.4",
+      "monks-tokenbar": "14.01"
     }
   },
   "settings": [
@@ -248,6 +251,18 @@
       "value": false
     },
     {
+      "key": "dae.coreExpiryAction",
+      "scope": "world",
+      "name": "Effect Expiry Action",
+      "value": "delete"
+    },
+    {
+      "key": "dae.expiryAction",
+      "scope": "world",
+      "name": "Special Duration Expiry Action",
+      "value": "delete"
+    },
+    {
       "key": "dnd5e.allowPlayerDamageTray",
       "scope": "world",
       "name": "Allow Player Damage Application",
@@ -467,6 +482,12 @@
       "value": true
     },
     {
+      "key": "hurry-up.timerDuration",
+      "scope": "world",
+      "name": "Timer Duration",
+      "value": 90
+    },
+    {
       "key": "midi-qol.ChatCardUpdates",
       "scope": "world",
       "name": "Chat card updates",
@@ -518,7 +539,7 @@
         "confirmAmmunition": false,
         "confirmAttackDamage": "none",
         "constrainTemplatePlacement": false,
-        "consumeResource": "none",
+        "consumeResource": "both",
         "criticalDamage": "default",
         "criticalDamageGM": "default",
         "damageImmunities": "immunityPhysical",
@@ -548,7 +569,7 @@
           "tool"
         ],
         "gmConfirmAmmunition": false,
-        "gmConsumeResource": "none",
+        "gmConsumeResource": "item",
         "gmDamageDisplay": "totalOnly",
         "gmDamageDsn": "none",
         "gmDoReactions": "all",
@@ -603,7 +624,7 @@
           "distanceMeasurement": "center",
           "mountedUseMountSpace": true,
           "hiddenAdvantage": "perObserver",
-          "incapacitated": "nothing",
+          "incapacitated": "warn",
           "invisAdvantage": "RAW2024",
           "invisVision": false,
           "maxDRValue": true,
@@ -697,6 +718,30 @@
       "key": "midi-qol.UseWeakReferences",
       "scope": "world",
       "name": "Use Weak References for Workflows",
+      "value": false
+    },
+    {
+      "key": "monks-tokenbar.loot-sheet",
+      "scope": "world",
+      "name": "Distribute enemies loot",
+      "value": "none"
+    },
+    {
+      "key": "monks-tokenbar.send-levelup-whisper",
+      "scope": "world",
+      "name": "Whisper player on levelup",
+      "value": false
+    },
+    {
+      "key": "monks-tokenbar.show-offline",
+      "scope": "world",
+      "name": "Show Offline",
+      "value": false
+    },
+    {
+      "key": "monks-tokenbar.show-xp-dialog",
+      "scope": "world",
+      "name": "Show XP Dialog",
       "value": false
     }
   ]

@@ -2,9 +2,10 @@
 // "this version or newer" and the auto-install links fetch exactly this version.
 //
 // Run through tools\update-requirements.ps1 (it uses Foundry's own Electron as Node). Arguments:
-//   <module.json path> <Foundry Data folder> <Foundry app folder (resources/app)> [--add <module-id> ...] [--dry-run]
+//   <module.json path> <Foundry Data folder> <Foundry app folder (resources/app)> [--add <module-id> ...]
+//   [--recommend <module-id> ...] [--dry-run]
 //
-// For each `relationships.requires` entry (and the dnd5e system) it:
+// For each `relationships.requires` and `relationships.recommends` entry (and the dnd5e system) it:
 //   - reads Data/modules/<id>/module.json
 //   - sets compatibility.minimum and .verified to the installed version (socketlib keeps no minimum: its versions
 //     start with "v", which Foundry's version compare can't order against a future "1.x")
@@ -17,11 +18,15 @@ import path from "node:path";
 const args = process.argv.slice(2).filter(a => !/electron|Foundry Virtual Tabletop\.exe$/i.test(a));
 const dryRun = args.includes("--dry-run");
 const adds = [];
-for ( let i = 0; i < args.length; i++ ) if ( args[i] === "--add" ) adds.push(args[i + 1]);
-const positional = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--add");
+const recommendAdds = [];
+for ( let i = 0; i < args.length; i++ ) {
+  if ( args[i] === "--add" ) adds.push(args[i + 1]);
+  if ( args[i] === "--recommend" ) recommendAdds.push(args[i + 1]);
+}
+const positional = args.filter((a, i) => !a.startsWith("--") && !["--add", "--recommend"].includes(args[i - 1]));
 const [manifestPath, dataPath, appPath] = positional.slice(-3);
 if ( !manifestPath || !dataPath || !appPath ) {
-  console.error("usage: update-requirements.mjs <module.json> <Data folder> <resources/app folder> [--add id] [--dry-run]");
+  console.error("usage: update-requirements.mjs <module.json> <Data folder> <resources/app folder> [--add id] [--recommend id] [--dry-run]");
   process.exit(1);
 }
 
@@ -47,9 +52,17 @@ const requires = manifest.relationships.requires ??= [];
 for ( const id of adds ) {
   if ( !requires.some(r => r.id === id) ) requires.push({ id, type: "module", compatibility: {} });
 }
+// Recommended mods: Foundry offers them (unticked) when the pack is installed, and the mod check lists them without
+// warning about them.
+const recommends = manifest.relationships.recommends ??= [];
+for ( const id of recommendAdds ) {
+  if ( !recommends.some(r => r.id === id) && !requires.some(r => r.id === id) ) {
+    recommends.push({ id, type: "module", compatibility: {} });
+  }
+}
 
 let problems = 0;
-for ( const rel of requires ) {
+for ( const rel of [...requires, ...recommends] ) {
   const file = path.join(dataPath, "modules", rel.id, "module.json");
   if ( !fs.existsSync(file) ) {
     console.log(`!! ${rel.id}: not installed in ${dataPath} - left as is`);
@@ -90,7 +103,10 @@ const visit = (rel, seen = new Set()) => {
 };
 for ( const rel of requires ) visit(rel);
 requires.splice(0, requires.length, ...ordered);
-console.log(`\nInstall order: ${requires.map(r => r.id).join(", ")}\n`);
+console.log(`\nInstall order: ${requires.map(r => r.id).join(", ")}`);
+if ( recommends.length ) console.log(`Recommended: ${recommends.map(r => r.id).join(", ")}`);
+else delete manifest.relationships.recommends;
+console.log("");
 
 for ( const rel of manifest.relationships.systems ?? [] ) {
   const file = path.join(dataPath, "systems", rel.id, "system.json");

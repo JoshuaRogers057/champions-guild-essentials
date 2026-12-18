@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+- Now requires **Automated Conditions 5e** (14.612.5.2), **Automated Masteries 5e** (14.610.2) and **Hurry Up! Combat
+  Timer** (4.0.0).
+- Recommends **Break Time**, **Dice So Nice!**, **Nice more Dice**, **About Time**, **Health Estimate**, **Image Hover**
+  and **Monk's TokenBar**. Foundry offers them as optional when you install the pack, and the mod check lists them
+  underneath the required mods without ever warning about them.
+- Settings preset 3, from A House Divided: midi-qol now spends players' resources, uses and spell slots without asking
+  (and the GM's resources and uses), and warns when an incapacitated creature tries to act; DAE deletes expired
+  effects; Hurry Up! gives 90 seconds a turn; Monk's TokenBar hides offline players, skips the XP dialog and level-up
+  whispers, and doesn't offer to turn enemies into loot. Worlds are offered the new preset once.
+- The capture tool pre-ticks the settings of every required and recommended mod, not just midi-qol, dnd5e and core.
+
 ## 1.2.3
 
 - Requires **Champions Guild Automation 0.58.0** (nothing changes a character until Mass Apply, fewer chat messages,

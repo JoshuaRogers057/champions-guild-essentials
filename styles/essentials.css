@@ -34,6 +34,11 @@
 .cge-app .cge-table tr.cge-warn td:nth-child(4) { color: #c58a10; }
 .cge-app .cge-table tr.cge-error td:nth-child(4) { color: #c0392b; font-weight: bold; }
 .cge-app .cge-table tr.cge-ok td:nth-child(4) { color: #3a9a50; }
+.cge-app .cge-table tr.cge-info td:nth-child(4) { opacity: 0.8; }
+.cge-app .cge-table tr.cge-section th {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.5);
+}
 .cge-app .cge-table tr.cge-muted { opacity: 0.55; }
 .cge-app .cge-table td.cge-change {
   font-family: var(--font-mono, monospace);

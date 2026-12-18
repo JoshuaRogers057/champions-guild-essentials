@@ -18,8 +18,12 @@ const PRESET_PATH = `modules/${ID}/presets/settings.json`;
 const { ApplicationV2 } = foundry.applications.api;
 const { isNewerVersion, deepClone, objectsEqual, escapeHTML } = foundry.utils;
 
-/** Namespaces the capture tool ticks by default. */
-const SUGGESTED_NAMESPACES = new Set(["midi-qol", "dnd5e", "core"]);
+/** Namespaces the capture tool ticks by default: core, the system, and every mod the pack requires or recommends. */
+function isSuggestedNamespace(namespace) {
+  if ( namespace === "core" || namespace === game.system.id ) return true;
+  const { requires = [], recommends = [] } = game.modules.get(ID).relationships;
+  return [...requires, ...recommends].some(r => r.id === namespace);
+}
 
 /** Settings that are bookkeeping (migrations, welcome flags, world-specific ids) rather than preferences. */
 const BOOKKEEPING = new RegExp([
@@ -126,8 +130,14 @@ const STATUS = {
   inactive: { level: "warn",  icon: "fa-power-off",            text: "Installed but turned off in this world" },
   old:      { level: "error", icon: "fa-circle-xmark",         text: "Older than required" },
   toonew:   { level: "error", icon: "fa-circle-xmark",         text: "Too new for this world's dnd5e version" },
-  missing:  { level: "error", icon: "fa-circle-xmark",         text: "Not installed" }
+  missing:  { level: "error", icon: "fa-circle-xmark",         text: "Not installed" },
+  // Recommended mods: shown for information, never counted as a problem.
+  recMissing:  { level: "info", icon: "fa-circle-info",   text: "Recommended, not installed" },
+  recInactive: { level: "info", icon: "fa-power-off",     text: "Recommended, turned off in this world" },
+  recOld:      { level: "info", icon: "fa-circle-info",   text: "Recommended, older than tested" }
 };
+
+const isProblem = row => row.level === "warn" || row.level === "error";
 
 function versionState(installed, { minimum, verified, maximum } = {}) {
   if ( !installed ) return "missing";
@@ -175,11 +185,26 @@ export function checkMods() {
       reason: rel.reason, state
     });
   }
+
+  for ( const rel of self.relationships.recommends ?? [] ) {
+    if ( (rel.type ?? "module") !== "module" ) continue;
+    const mod = game.modules.get(rel.id);
+    const compat = rel.compatibility ?? {};
+    let state = versionState(mod?.version, compat);
+    if ( state === "missing" ) state = "recMissing";
+    else if ( state === "old" || state === "toonew" ) state = "recOld";
+    else if ( !mod.active ) state = "recInactive";
+    rows.push({
+      id: rel.id, title: mod?.title ?? rel.id, kind: "module", recommended: true, installed: mod?.version ?? null,
+      active: !!mod?.active, tested: compat.verified, minimum: compat.minimum, manifest: rel.manifest,
+      reason: rel.reason, state
+    });
+  }
   return rows.map(r => ({ ...r, ...STATUS[r.state] }));
 }
 
 function problemSignature(rows) {
-  return rows.filter(r => r.level !== "ok").map(r => `${r.id}:${r.state}:${r.installed}`).join("|");
+  return rows.filter(isProblem).map(r => `${r.id}:${r.state}:${r.installed}`).join("|");
 }
 
 class StatusApp extends ApplicationV2 {
@@ -199,18 +224,23 @@ class StatusApp extends ApplicationV2 {
 
   async _renderHTML() {
     const rows = checkMods();
-    const problems = rows.filter(r => r.level !== "ok");
+    const problems = rows.filter(isProblem);
     const inactive = rows.filter(r => r.state === "inactive");
+    const firstRecommended = rows.find(r => r.recommended);
     const body = rows.map(r => {
       let action = "";
-      if ( r.state === "inactive" ) {
+      if ( r.state === "inactive" || r.state === "recInactive" ) {
         action = `<button type="button" data-action="enable" data-id="${esc(r.id)}"><i class="fa-solid fa-power-off"></i> Turn on</button>`;
       } else if ( r.manifest && r.level !== "ok" ) {
         action = `<button type="button" data-action="copy" data-url="${esc(r.manifest)}" data-tooltip="${esc(r.manifest)}">
           <i class="fa-solid fa-copy"></i> Copy install link</button>`;
       }
-      const need = r.minimum && r.minimum !== r.tested ? `<div class="cge-sub">needs ${esc(r.minimum)}+</div>` : "";
-      return `<tr class="cge-${r.level}">
+      const need = r.minimum && r.minimum !== r.tested && !r.recommended
+        ? `<div class="cge-sub">needs ${esc(r.minimum)}+</div>` : "";
+      const heading = r === firstRecommended
+        ? `<tr class="cge-section"><th colspan="5">Recommended (optional: the guild uses these, but nothing needs them)</th></tr>`
+        : "";
+      return `${heading}<tr class="cge-${r.level}">
         <td><strong>${esc(r.title)}</strong>${r.reason ? `<div class="cge-sub">${esc(r.reason)}</div>` : ""}</td>
         <td>${esc(r.installed ?? "—")}</td>
         <td>${esc(r.tested ?? "—")}${need}</td>
@@ -515,7 +545,7 @@ function captureCandidates() {
     out.push({
       key: cfg.id, cfg, namespace: cfg.namespace, scope: cfg.scope, label: settingLabel(cfg), value, changed,
       bookkeeping: BOOKKEEPING.test(cfg.id),
-      suggested: changed && SUGGESTED_NAMESPACES.has(cfg.namespace) && !BOOKKEEPING.test(cfg.id)
+      suggested: changed && isSuggestedNamespace(cfg.namespace) && !BOOKKEEPING.test(cfg.id)
     });
   }
   return out.sort((a, b) => a.key.localeCompare(b.key));
@@ -551,7 +581,7 @@ class CaptureApp extends ApplicationV2 {
 
   visibleRows() {
     return this.rows.filter(r => {
-      if ( this.filter === "suggested" ) return SUGGESTED_NAMESPACES.has(r.namespace) && !r.bookkeeping;
+      if ( this.filter === "suggested" ) return isSuggestedNamespace(r.namespace) && !r.bookkeeping;
       if ( this.filter === "changed" ) return r.changed && !r.bookkeeping;
       if ( this.filter === "selected" ) return this.selected.has(r.key);
       if ( this.filter === "all" ) return true;
@@ -564,7 +594,7 @@ class CaptureApp extends ApplicationV2 {
     this.selected ??= new Set(this.rows.filter(r => r.suggested).map(r => r.key));
     const namespaces = [...new Set(this.rows.map(r => r.namespace))].sort();
     const options = [
-      ["suggested", "midi-qol, dnd5e and core"], ["changed", "Everything changed from default"],
+      ["suggested", "Core, dnd5e and the pack's mods"], ["changed", "Everything changed from default"],
       ["selected", `Only ticked (${this.selected.size})`], ["all", "Everything stored"],
       ...namespaces.map(n => [n, game.modules.get(n)?.title ?? (n === "core" ? "Core" : n === game.system.id ? game.system.title : n)])
     ].map(([v, l]) => `<option value="${esc(v)}" ${v === this.filter ? "selected" : ""}>${esc(l)}</option>`).join("");
@@ -673,7 +703,7 @@ Hooks.once("init", () => {
   });
   game.settings.registerMenu(ID, "preset", {
     name: "Recommended settings", label: "Apply settings", icon: "fa-solid fa-sliders", restricted: true, type: PresetApp,
-    hint: "Apply the guild's recommended midi-qol, dnd5e and core settings to this world."
+    hint: "Apply the guild's recommended settings (core, dnd5e and the pack's mods) to this world."
   });
   game.settings.registerMenu(ID, "capture", {
     name: "Capture a preset", label: "Capture settings", icon: "fa-solid fa-camera", restricted: true, type: CaptureApp,
@@ -704,7 +734,7 @@ Hooks.once("ready", async () => {
   const signature = problemSignature(rows);
   if ( !signature ) console.log(`${TITLE} | All mods are at the tested versions or newer.`);
   else {
-    console.warn(`${TITLE} | Mod check:`, rows.filter(r => r.level !== "ok").map(r => `${r.title}: ${r.text}`));
+    console.warn(`${TITLE} | Mod check:`, rows.filter(isProblem).map(r => `${r.title}: ${r.text}`));
     if ( game.settings.get(ID, "showStatusOnLoad") && (signature !== game.settings.get(ID, "statusDismissed")) ) {
       new StatusApp().render({ force: true });
     }
