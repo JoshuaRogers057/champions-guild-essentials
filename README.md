@@ -1,6 +1,6 @@
 # Champions Guild Essentials
 
-One install for the Champions Guild server mod list, for **Foundry 14.370 or newer** (The Forge included) with **dnd5e 6.1
+One install for the Champions Guild server mod list, for **Foundry 14.370 or newer** (The Forge included) with **dnd5e 6.1.2
 or newer**. dnd5e 6.0 is no longer supported.
 
 ## Installing
@@ -19,14 +19,14 @@ Foundry offers to turn on all of its required mods at the same time.
 
 | Mod | Tested version |
 | --- | --- |
-| Champions Guild Automation | 0.58.0 |
-| Coven's Automation Toolkit | 0.1.11 |
-| Midi QOL | 14.7.1 |
-| Dynamic effects using Active Effects (DAE) | 14.6.10 |
-| Session Stats - Champions Guild | 0.9.2 |
-| Carousel Combat Tracker | 5.0.5 |
+| Champions Guild Automation | 0.58.9 |
+| Coven's Automation Toolkit | 1.0.0 |
+| Midi QOL | 14.7.4 |
+| Dynamic effects using Active Effects (DAE) | 14.6.13 |
+| Session Stats - Champions Guild | 0.9.5 |
+| Carousel Combat Tracker | 5.1.0 |
 | Dice Tray | 4.0.7 |
-| Tidy 5e Sheets | 15.0.1 |
+| Tidy 5e Sheets | 15.2.0 |
 | Token Action HUD Core | 2.1.2 |
 | Token Action HUD D&D 5e | 2.2.0 |
 | Automated Conditions 5e | 14.612.5.2 |

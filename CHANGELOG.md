@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3
+
+- Raises the minimum versions to what the guild now runs: **Champions Guild Automation 0.58.9**, **Coven's Automation
+  Toolkit 1.0.0**, **Midi QOL 14.7.4**, **DAE 14.6.13**, **Session Stats 0.9.5**, **Carousel Combat Tracker 5.1.0**,
+  **Tidy 5e Sheets 15.2.0** and **dnd5e 6.1.2**. Use **Update All** in Add-on Modules if Foundry won't turn the pack on.
+
 ## 1.3.2
 
 - Settings preset 5: midi-qol spends players' resources and uses on its own, but no longer picks the spell slot for
