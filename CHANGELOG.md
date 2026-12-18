@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- Settings preset 5: midi-qol spends players' resources and uses on its own, but no longer picks the spell slot for
+  them, so players can upcast. (Preset 3 had it spend spell slots too.) Worlds are offered the new preset once.
+
 ## 1.3.1
 
 - Settings preset 4: Dice So Nice! is turned off during combat, so fights aren't slowed down by 3D dice. Worlds are

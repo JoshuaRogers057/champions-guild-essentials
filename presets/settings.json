@@ -1,6 +1,6 @@
 {
   "name": "Champions Guild recommended settings",
-  "version": 4,
+  "version": 5,
   "captured": {
     "world": "A House Divided",
     "date": "2026-12-18",
@@ -546,7 +546,7 @@
         "confirmAmmunition": false,
         "confirmAttackDamage": "none",
         "constrainTemplatePlacement": false,
-        "consumeResource": "both",
+        "consumeResource": "item",
         "criticalDamage": "default",
         "criticalDamageGM": "default",
         "damageImmunities": "immunityPhysical",
