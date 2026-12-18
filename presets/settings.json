@@ -1,6 +1,6 @@
 {
   "name": "Champions Guild recommended settings",
-  "version": 3,
+  "version": 4,
   "captured": {
     "world": "A House Divided",
     "date": "2026-12-18",
@@ -8,6 +8,7 @@
     "dnd5e": "6.1.2",
     "modules": {
       "dae": "14.6.13",
+      "dice-so-nice": "6.4.6",
       "hurry-up": "4.0.0",
       "midi-qol": "14.7.4",
       "monks-tokenbar": "14.01"
@@ -261,6 +262,12 @@
       "scope": "world",
       "name": "Special Duration Expiry Action",
       "value": "delete"
+    },
+    {
+      "key": "dice-so-nice.disabledDuringCombat",
+      "scope": "world",
+      "name": "Disabled during combat",
+      "value": true
     },
     {
       "key": "dnd5e.allowPlayerDamageTray",

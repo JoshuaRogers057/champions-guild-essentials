@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Settings preset 4: Dice So Nice! is turned off during combat, so fights aren't slowed down by 3D dice. Worlds are
+  offered the new preset once; it's skipped where Dice So Nice! isn't turned on.
+
 ## 1.3.0
 
 - Now requires **Automated Conditions 5e** (14.612.5.2), **Automated Masteries 5e** (14.610.2) and **Hurry Up! Combat

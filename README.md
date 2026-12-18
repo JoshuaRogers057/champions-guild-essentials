@@ -62,9 +62,9 @@ when you install the pack; install the ones you want.
   copies a link that installs exactly the tested version. The recommended mods are listed underneath for reference and
   never trigger the window. Open it any time from **Configure Settings → Champions Guild Essentials → Check mods**.
 * **Recommended settings.** The first time a world loads a new settings preset, the GM gets a list of the guild's
-  recommended settings (core, dnd5e, midi-qol, DAE, Hurry Up! and Monk's TokenBar) with what each would change, and
-  picks which to apply. Settings for a mod the world doesn't have turned on are skipped. Nothing
-  is locked; change anything afterwards as usual. Personal settings in the preset (per-player or per-browser) are filled
+  recommended settings (core, dnd5e, midi-qol, DAE, Dice So Nice!, Hurry Up! and Monk's TokenBar) with what each would
+  change, and picks which to apply. Settings for a mod the world doesn't have turned on are skipped. Nothing is locked;
+  change anything afterwards as usual. Personal settings in the preset (per-player or per-browser) are filled
   in once for each player, only where they never chose their own. Re-open it from **Apply settings**.
 
 ## For the maintainer
