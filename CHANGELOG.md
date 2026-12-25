@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.5
+
+- Requires **Champions Guild Automation 0.60.7** and **Session Stats 0.10.0**. Together they add **Prepare Session**: connect
+  your world to the Champions Guild website once, pick your quest, and its accepted characters are imported with the
+  consumables each player chose, made playable without clicking through Mass Apply. Players are asked which character is
+  theirs when they join, and starting or ending the session from Foundry sets the Discord names and the voice room.
+  Update both in Add-on Modules.
+
 ## 1.3.4
 
 - Requires **Champions Guild Automation 0.59.0** (the bug sweep: click-to-teleport, Wall of Fire placement, Tactical

@@ -19,11 +19,11 @@ Foundry offers to turn on all of its required mods at the same time.
 
 | Mod | Tested version |
 | --- | --- |
-| Champions Guild Automation | 0.59.0 |
+| Champions Guild Automation | 0.60.7 |
 | Coven's Automation Toolkit | 1.0.0 |
 | Midi QOL | 14.7.4 |
 | Dynamic effects using Active Effects (DAE) | 14.6.13 |
-| Session Stats - Champions Guild | 0.9.5 |
+| Session Stats - Champions Guild | 0.10.0 |
 | Carousel Combat Tracker | 5.1.0 |
 | Dice Tray | 4.0.7 |
 | Tidy 5e Sheets | 15.2.0 |

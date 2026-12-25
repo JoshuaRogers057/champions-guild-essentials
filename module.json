@@ -83,20 +83,20 @@
       {
         "id": "champions-guild-automation",
         "type": "module",
-        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.59.0/module.json",
+        "manifest": "https://github.com/JoshuaRogers057/champions-guild-automation/releases/download/v0.60.7/module.json",
         "compatibility": {
-          "minimum": "0.59.0",
-          "verified": "0.59.0"
+          "minimum": "0.60.7",
+          "verified": "0.60.7"
         },
         "reason": "Champions Guild spell, feat, class feature, item and species automation."
       },
       {
         "id": "cg-session-stats",
         "type": "module",
-        "manifest": "https://github.com/JoshuaRogers057/cg-session-stats/releases/download/v14-0.9.5/module.json",
+        "manifest": "https://github.com/JoshuaRogers057/cg-session-stats/releases/download/v14-0.10.0/module.json",
         "compatibility": {
-          "minimum": "0.9.5",
-          "verified": "0.9.5"
+          "minimum": "0.10.0",
+          "verified": "0.10.0"
         },
         "reason": "Session stats for the Champions Guild website."
       },
